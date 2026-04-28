@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Composition facture électricité</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111827}
+
+.wrapper{max-width:700px;margin:0 auto;padding:20px}
+
+.card{
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.08);
+  overflow:hidden;
+}
+
+.header{
+  background:#5b5bff;
+  color:#fff;
+  text-align:center;
+  padding:16px;
+}
+
+.header h2{margin:0;font-size:20px}
+.header p{margin:6px 0 0;font-size:14px}
+
+.chart{
+  padding:30px 20px;
+  display:flex;
+  justify-content:center;
+}
+
+.legend{
+  padding:0 20px 20px;
+  display:grid;
+  gap:10px;
+}
+
+.item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+
+.color{
+  width:14px;
+  height:14px;
+  border-radius:4px;
+}
+
+.note{
+  font-size:13px;
+  color:#374151;
+  padding:0 20px 20px;
+  margin:0;
+}
+
+.source{
+  font-size:12px;
+  color:#6b7280;
+  font-style:italic;
+  text-align:right;
+  padding:0 20px 16px;
+}
+
+/* mobile */
+@media(max-width:767px){
+  .header h2{font-size:18px}
+  .chart{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="card">
+
+<div class="header">
+<h2>Composition d’une facture d’électricité</h2>
+<p>Répartition moyenne en France</p>
+</div>
+
+<div class="chart">
+<svg width="260" height="260" viewBox="0 0 42 42">
+
+  <!-- cercle fond -->
+  <circle cx="21" cy="21" r="15.915" fill="#f3f4f6"></circle>
+
+  <!-- Fourniture -->
+  <circle cx="21" cy="21" r="15.915"
+    fill="transparent"
+    stroke="#5b5bff"
+    stroke-width="5"
+    stroke-dasharray="40 60"
+    stroke-dashoffset="25">
+  </circle>
+
+  <!-- Réseau -->
+  <circle cx="21" cy="21" r="15.915"
+    fill="transparent"
+    stroke="#818cf8"
+    stroke-width="5"
+    stroke-dasharray="33 67"
+    stroke-dashoffset="-15">
+  </circle>
+
+  <!-- Taxes -->
+  <circle cx="21" cy="21" r="15.915"
+    fill="transparent"
+    stroke="#c7d2fe"
+    stroke-width="5"
+    stroke-dasharray="27 73"
+    stroke-dashoffset="-48">
+  </circle>
+
+  <!-- centre -->
+  <text x="50%" y="50%" text-anchor="middle" dy="0.3em" font-size="3.5" fill="#111827">
+    facture
+  </text>
+
+</svg>
+</div>
+
+<div class="legend">
+  <div class="item">
+    <div class="color" style="background:#5b5bff"></div>
+    Fourniture (énergie) : ~40 %
+  </div>
+  <div class="item">
+    <div class="color" style="background:#818cf8"></div>
+    Réseau (TURPE) : ~33 %
+  </div>
+  <div class="item">
+    <div class="color" style="background:#c7d2fe"></div>
+    Taxes et contributions : ~27 %
+  </div>
+</div>
+
+<p class="note">
+La facture d’électricité se compose principalement du coût de l’énergie, du transport via le réseau et des taxes. Cette répartition varie légèrement selon les profils de consommation et les évolutions réglementaires.
+</p>
+
+<p class="source">
+Données moyennes - marché français de l’électricité
+</p>
+
+</div>
+</div>
+
+</body>
+</html>
